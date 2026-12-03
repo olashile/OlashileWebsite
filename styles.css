@@ -155,13 +155,14 @@ body:has(#mentoring:target) .site-nav a[href="#mentoring"] {
   min-height: 588px;
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   padding-block: 74px 115px;
   animation: rise-in 650ms ease-out both;
 }
 
 .intro-copy {
+  max-width: 940px;
   padding-top: 10px;
 }
 
@@ -207,14 +208,18 @@ h1 {
 }
 
 .intro-role {
-  margin: 0;
-  color: var(--muted);
+  margin: 0 0 12px;
+  color: var(--ink);
   font-size: 17px;
+  font-weight: 600;
 }
 
-.intro-role span {
-  margin-inline: 8px;
+.intro-description {
+  max-width: 760px;
+  margin: 0;
   color: var(--muted);
+  font-size: 19px;
+  line-height: 1.6;
 }
 
 .text-link {
@@ -239,40 +244,6 @@ h1 {
   color: var(--accent);
   font-size: 11px;
   line-height: 1;
-}
-
-.intro-side {
-  align-self: center;
-  padding: 35px 0 30px 28px;
-  border-left: 1px solid var(--line);
-}
-
-.side-rule {
-  display: block;
-  width: 32px;
-  height: 2px;
-  margin: 0 0 18px;
-  background: var(--accent);
-}
-
-.intro-side p {
-  max-width: 190px;
-  margin-bottom: 44px;
-  color: var(--muted);
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.5;
-}
-
-.side-index {
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.side-index span {
-  padding-inline: 5px;
-  color: var(--accent);
 }
 
 .intro-bottom {
@@ -393,6 +364,16 @@ h1 {
   margin: 0 0 7px;
   font-size: 18px;
   font-weight: 700;
+  line-height: 1.4;
+}
+
+.project-details .project-name {
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
 }
 
 .project-details p {
@@ -657,19 +638,12 @@ h1 {
     font-size: 76px;
   }
 
-  .intro-side {
-    max-width: 350px;
-    padding: 0 0 0 18px;
-  }
-
-  .intro-side p {
-    max-width: 270px;
-    margin-bottom: 15px;
+  .intro-role {
     font-size: 17px;
   }
 
-  .side-rule {
-    margin-bottom: 12px;
+  .intro-description {
+    font-size: 17px;
   }
 
   .intro-bottom {
@@ -787,7 +761,7 @@ h1 {
   }
 
   .intro-role {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .site-footer {
