@@ -40,6 +40,25 @@ a:focus-visible {
   border-radius: 2px;
 }
 
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 100;
+  padding: 10px 14px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 600;
+  transform: translateY(-150%);
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
 .page-width {
   width: min(1120px, calc(100% - 96px));
   margin-inline: auto;
@@ -381,6 +400,36 @@ h1 {
   margin: 0;
   color: var(--muted);
   font-size: 13px;
+  line-height: 1.6;
+}
+
+.project-details .project-outcome {
+  margin-top: 10px;
+  color: var(--ink);
+}
+
+.project-details .project-outcome strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.capability-callout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -14px 0 30px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.capability-callout span {
+  padding-right: 12px;
+  border-right: 1px solid var(--line);
+}
+
+.capability-callout span:last-child {
+  padding-right: 0;
+  border-right: 0;
 }
 
 .project-link {
@@ -489,12 +538,30 @@ h1 {
   white-space: nowrap;
 }
 
-.experience-details {
+.experience-details,
+.capability-tags {
   grid-column: 1 / -1;
   margin: 0;
+}
+
+.capability-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 3px;
+}
+
+.capability-tags span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
   color: var(--muted);
-  font-size: 12px;
-  line-height: 1.6;
+  font-size: 11px;
+  line-height: 1.4;
 }
 
 .education-block {
@@ -533,6 +600,18 @@ h1 {
 
 .mentoring-copy .text-link {
   margin-top: 22px;
+}
+
+.availability-note {
+  margin-top: 18px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.conversation-actions {
+  display: flex;
+  align-items: center;
 }
 
 .contact-section {
@@ -624,20 +703,36 @@ h1 {
 
   .site-header {
     min-height: 72px;
-    align-items: flex-start;
-    padding-block: 18px 14px;
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr);
+    align-items: start;
+    padding-block: 12px 0;
   }
 
   .wordmark {
     width: 128px;
+    margin-top: 2px;
   }
 
   .site-nav {
-    max-width: calc(100% - 58px);
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 7px 17px;
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: none;
+    min-height: 44px;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    border-top: 1px solid var(--line);
+    padding-top: 7px;
     font-size: 11px;
+  }
+
+  .site-nav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
   }
 
   .site-nav .nav-contact {
@@ -707,22 +802,52 @@ h1 {
     gap: 16px;
   }
 
-  .experience-role {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 3px;
+  .experience-roles {
+    width: 100%;
+    max-width: 100%;
   }
 
-  .experience-role > div {
-    grid-row: 1;
+  .experience-role {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .experience-role > div,
+  .experience-date,
+  .experience-details,
+  .capability-tags {
+    width: 100%;
   }
 
   .experience-date {
-    grid-row: 2;
+    order: 2;
     text-align: left;
   }
 
-  .experience-details {
-    grid-row: 3;
+  .experience-details,
+  .capability-tags {
+    order: 3;
+  }
+
+  .capability-tags {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    align-self: stretch;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .capability-tags span {
+    width: auto;
+    max-width: 100%;
+    min-height: 30px;
+    white-space: normal;
   }
 
   .section-heading {
@@ -730,6 +855,14 @@ h1 {
     flex-direction: column;
     gap: 12px;
     margin-bottom: 24px;
+  }
+
+  .capability-callout {
+    margin: 0 0 24px;
+  }
+
+  .capability-callout span {
+    padding-right: 8px;
   }
 
   .project-item {

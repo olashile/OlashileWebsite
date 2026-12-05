@@ -17,4 +17,4 @@ Open `index.html` in a browser. The site uses plain HTML and CSS and has no buil
 
 The single-page navigation links to About, Experience, Projects, STEM & Mentoring, and Contact.
 
-The project cards currently use `https://example.com` as placeholder destinations. Replace those `href` values in `index.html` with the appropriate project links before publishing.
+The project cards use `mailto:` actions addressed to `adebimpe.olashile@gmail.com`, with project-specific email subjects.

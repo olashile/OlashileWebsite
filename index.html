@@ -13,7 +13,8 @@
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <header class="site-header">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header" id="top">
       <a class="wordmark" href="#top" aria-label="Olashile, home"><img class="wordmark-image" src="assets/Crimson%20Olashile%20Wordmark.png" alt=""></a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="#about">About</a>
@@ -24,7 +25,7 @@
       </nav>
     </header>
 
-    <main id="top">
+    <main id="main-content">
       <section class="intro page-width" aria-labelledby="intro-title">
         <div class="intro-copy">
           <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Analytics · Engineering · Leadership</p>
@@ -43,7 +44,7 @@
         <div class="section-content about-content">
           <h2 id="about-title">Data, with a<br>human point of view.</h2>
           <div class="about-copy">
-            <p>I lead data engineering teams in Avanade’s Data &amp; AI practice. I bring more than 12 years of experience in data engineering and analytics, including my time at IBM. My work spans banking, insurance, aviation, and telecommunications.</p>
+            <p>I lead data engineering teams in Avanade’s Data &amp; AI practice. I bring more than 14 years of experience in data engineering and analytics, including my time at IBM. My work spans banking, insurance, aviation, and telecommunications.</p>
             <p>I lead cloud enablement from architecture through delivery. I work with clients to define their target data architecture, plan the migration of legacy workloads, and build governed lakehouse platforms that support reporting, advanced analytics, and AI.</p>
             <p>I hold a Master of Computer Science from Dalhousie University.</p>
           </div>
@@ -67,12 +68,12 @@
                 <div class="experience-role">
                   <div><h4>Manager, Data Engineering and AI</h4></div>
                   <p class="experience-date">Dec 2024 – Present</p>
-                  <p class="experience-details">Data engineering · Team leadership · Mentorship · Project delivery · Client management</p>
+                  <div class="capability-tags"><span>Data engineering</span><span>Team leadership</span><span>Project delivery</span><span>Client management</span></div>
                 </div>
                 <div class="experience-role">
                   <div><h4>Senior Data Engineer</h4></div>
                   <p class="experience-date">Sep 2022 – Dec 2024</p>
-                  <p class="experience-details">Data engineering · Data frameworks · Cloud enablement · ETL workflows · Scalable data platforms · Data architecture · Data migration</p>
+                  <div class="capability-tags"><span>Data engineering</span><span>Data frameworks</span><span>Cloud enablement</span><span>ETL workflows</span><span>Data migration</span></div>
                 </div>
               </div>
             </article>
@@ -85,7 +86,7 @@
                 <div class="experience-role">
                   <div><h4>Data Engineer</h4></div>
                   <p class="experience-date">Sep 2021 – Sep 2022</p>
-                  <p class="experience-details">Data engineering · Demand forecasting · Artificial intelligence</p>
+                  <div class="capability-tags"><span>Data engineering</span><span>Demand forecasting</span><span>Artificial intelligence</span></div>
                 </div>
               </div>
             </article>
@@ -98,7 +99,7 @@
                 <div class="experience-role">
                   <div><h4>Data Engineer</h4></div>
                   <p class="experience-date">Aug 2019 – Sep 2022</p>
-                  <p class="experience-details">Data ingestion · Data transformation · Data migration · Data infrastructure</p>
+                  <div class="capability-tags"><span>Data ingestion</span><span>Data transformation</span><span>Data migration</span><span>Data infrastructure</span></div>
                 </div>
               </div>
             </article>
@@ -111,12 +112,12 @@
                 <div class="experience-role">
                   <div><h4>Data Scientist, Institute for Big Data Analytics</h4></div>
                   <p class="experience-date">Sep 2017 – Aug 2019</p>
-                  <p class="experience-details">Big data analytics · Machine learning · Visual analytics · Natural language processing</p>
+                  <div class="capability-tags"><span>Big data analytics</span><span>Machine learning</span><span>Visual analytics</span><span>Natural language processing</span></div>
                 </div>
                 <div class="experience-role">
                   <div><h4>Icode+ Program Coordinator, Imhotep’s Legacy Academy</h4></div>
                   <p class="experience-date">Feb 2018 – Sep 2024</p>
-                  <p class="experience-details">High school STEM education · Programming and algorithms · 3D modelling · Embedded systems with C++ and Arduino</p>
+                  <div class="capability-tags"><span>STEM education</span><span>Programming</span><span>3D modelling</span><span>C++ and Arduino</span></div>
                 </div>
               </div>
             </article>
@@ -129,7 +130,7 @@
                 <div class="experience-role">
                   <div><h4>Data Analyst, Customer Value Management</h4></div>
                   <p class="experience-date">Feb 2016 – Aug 2017</p>
-                  <p class="experience-details">Campaign, churn, and customer lifecycle management (retention, win-back, and proactive engagement) · Revenue optimization · Big data analytics, data modelling, analysis, and reporting</p>
+                  <div class="capability-tags"><span>Campaign and churn</span><span>Revenue optimization</span><span>Data analytics and reporting</span></div>
                 </div>
               </div>
             </article>
@@ -150,6 +151,7 @@
             <h2 id="projects-title">Data engineering<br>projects<span class="accent">.</span></h2>
             <p>Selected projects and experiments</p>
           </div>
+          <p class="capability-callout"><span>Azure</span><span>Databricks</span><span>Governed lakehouses</span><span>Legacy migration</span><span>End-to-end delivery</span></p>
           <div class="project-list">
             <article class="project-item">
               <span class="project-marker">
@@ -160,8 +162,9 @@
                 <h3>Enterprise Supply Chain Data Harmonization</h3>
                 <p class="project-name">Project Concord</p>
                 <p>A common model for purchase orders, suppliers, and items across JD Edwards, SAP, and Oracle.</p>
+                <p class="project-outcome"><strong>Outcome:</strong> Standardized supply chain data across three enterprise systems.</p>
               </div>
-              <a class="project-link" href="https://example.com" aria-label="View Project Concord">View project <span aria-hidden="true">↗</span></a>
+              <a class="project-link" href="mailto:adebimpe.olashile@gmail.com?subject=Project%20Concord" aria-label="Discuss Project Concord by email">Discuss project <span aria-hidden="true">↗</span></a>
             </article>
             <article class="project-item">
               <span class="project-marker">
@@ -172,8 +175,9 @@
                 <h3>Banking Workflow Modernization</h3>
                 <p class="project-name">Project Continuum</p>
                 <p>Migration of Alteryx workflows and scheduled jobs to the cloud while preserving the business rules behind downstream reporting.</p>
+                <p class="project-outcome"><strong>Outcome:</strong> Preserved reporting business rules while modernizing workflow execution in the cloud.</p>
               </div>
-              <a class="project-link" href="https://example.com" aria-label="View Project Continuum">View project <span aria-hidden="true">↗</span></a>
+              <a class="project-link" href="mailto:adebimpe.olashile@gmail.com?subject=Project%20Continuum" aria-label="Discuss Project Continuum by email">Discuss project <span aria-hidden="true">↗</span></a>
             </article>
             <article class="project-item">
               <span class="project-marker">
@@ -184,8 +188,9 @@
                 <h3>Aviation Demand Intelligence</h3>
                 <p class="project-name">Project Horizon</p>
                 <p>A data foundation that helps forecasting teams use booking patterns to anticipate passenger demand.</p>
+                <p class="project-outcome"><strong>Outcome:</strong> Connected booking patterns to a shared foundation for passenger demand forecasting.</p>
               </div>
-              <a class="project-link" href="https://example.com" aria-label="View Project Horizon">View project <span aria-hidden="true">↗</span></a>
+              <a class="project-link" href="mailto:adebimpe.olashile@gmail.com?subject=Project%20Horizon" aria-label="Discuss Project Horizon by email">Discuss project <span aria-hidden="true">↗</span></a>
             </article>
           </div>
         </div>
@@ -200,7 +205,10 @@
           </div>
           <div class="mentoring-copy">
             <p>I’ve spent more than six years supporting STEM education as an Icode+ Program Coordinator with Imhotep’s Legacy Academy, guiding high school students in programming and algorithms, 3D modelling, and embedded system design using C++ and Arduino. I look forward to continuing this work and building on it.</p>
-            <a class="text-link" href="mailto:adebimpe.olashile@gmail.com">Start a conversation <span aria-hidden="true">↗</span></a>
+            <p class="availability-note">Available for project and data leadership conversations.</p>
+            <div class="conversation-actions">
+              <a class="text-link" href="mailto:adebimpe.olashile@gmail.com?subject=Project%20or%20data%20leadership%20conversation">Start a conversation <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </div>
       </section>
@@ -211,7 +219,7 @@
           <div class="contact-main">
             <p class="eyebrow">Have a good question or idea?</p>
             <h2 id="contact-title">Let’s connect<span class="accent">.</span></h2>
-            <a class="contact-link" href="https://www.linkedin.com/in/olashile-a-30278944/" target="_blank" rel="noreferrer">Find me on LinkedIn <span aria-hidden="true">↗</span></a>
+            <a class="contact-link" href="https://www.linkedin.com/in/olashile-a-30278944/" target="_blank" rel="noreferrer" aria-label="Find Olashile on LinkedIn (opens in a new tab)">Find me on LinkedIn <span aria-hidden="true">↗</span></a>
           </div>
           <footer class="site-footer">
             <span>Olashile</span>
