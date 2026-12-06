@@ -59,6 +59,61 @@ a:focus-visible {
   border-radius: 2px;
 }
 
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  background: var(--paper);
+  transition: opacity 420ms ease, visibility 420ms ease;
+}
+
+.page-loader-logo {
+  width: 190px;
+  height: auto;
+}
+
+.page-loader-line {
+  width: 190px;
+  height: 2px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.page-loader-line::after {
+  display: block;
+  width: 55%;
+  height: 100%;
+  background: var(--accent);
+  content: "";
+  animation: loader-sweep 900ms ease-in-out infinite alternate;
+}
+
+body.page-ready .page-loader {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes loader-sweep {
+  from { transform: translateX(-20%); }
+  to { transform: translateX(130%); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 520ms ease, transform 520ms ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .page-width {
   width: min(1120px, calc(100% - 96px));
   margin-inline: auto;
@@ -659,18 +714,55 @@ h1 {
 }
 
 .site-footer {
-  grid-column: 1 / -1;
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  padding-block: 22px;
+  width: 100%;
   border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 11px;
+  background: var(--ink);
+  color: var(--paper);
 }
 
-.site-footer span:first-child {
-  color: var(--ink);
+.footer-inner {
+  width: min(1120px, calc(100% - 96px));
+  min-height: 160px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 180px 1fr auto auto;
+  align-items: center;
+  gap: 28px;
+}
+
+.footer-brand {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.footer-inner p {
+  max-width: 320px;
+  margin: 0;
+  color: #d0d0d0;
+  font-size: 13px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 18px;
+  font-size: 12px;
+}
+
+.footer-links a,
+.footer-top {
+  transition: color 160ms ease;
+}
+
+.footer-links a:hover,
+.footer-top:hover {
+  color: #ffffff;
+}
+
+.footer-top {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -863,6 +955,8 @@ h1 {
   .capability-tags {
     grid-column: 1 / -1;
     grid-row: 3;
+    display: flex;
+    flex-wrap: wrap;
     row-gap: 7px;
     width: 100%;
     max-width: 100%;
@@ -914,9 +1008,17 @@ h1 {
     font-size: 42px;
   }
 
-  .site-footer {
+  .footer-inner {
+    width: calc(100% - 40px);
+    min-height: 220px;
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 16px;
+  }
+
+  .footer-links {
     flex-wrap: wrap;
-    gap: 10px 20px;
+    gap: 10px 16px;
   }
 }
 
@@ -1028,5 +1130,14 @@ h1 {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .page-loader {
+    display: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }
