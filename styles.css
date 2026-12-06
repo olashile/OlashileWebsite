@@ -288,6 +288,15 @@ h1 {
   letter-spacing: 0;
 }
 
+.pronunciation {
+  margin: -10px 0 18px 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.4;
+}
+
 .intro-role {
   margin: 0 0 12px;
   color: var(--ink);
@@ -621,6 +630,30 @@ h1 {
   min-height: 28px;
   align-items: center;
   padding: 4px 8px;
+  border: 1px solid #d7d7d7;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.capability-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.capability-callout span {
+  display: inline-flex;
+  max-width: 100%;
+  min-height: 30px;
+  align-items: center;
+  padding: 5px 10px;
   border: 1px solid #d7d7d7;
   border-radius: 999px;
   background: #ffffff;
@@ -983,6 +1016,16 @@ h1 {
     grid-template-columns: 28px minmax(0, 1fr);
     gap: 8px 12px;
     padding-block: 21px;
+  }
+
+  .capability-callout {
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .capability-callout span {
+    min-height: 28px;
+    padding: 4px 9px;
   }
 
   .project-marker {
