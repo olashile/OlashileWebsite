@@ -34,6 +34,25 @@ a {
   text-decoration: none;
 }
 
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 9px 12px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 600;
+  transform: translateY(-180%);
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
 a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
@@ -282,6 +301,12 @@ h1 {
   background: var(--section);
 }
 
+#experience,
+#mentoring,
+.contact-section {
+  border-top: 1px solid var(--line);
+}
+
 .section-label {
   display: flex;
   gap: 13px;
@@ -491,10 +516,54 @@ h1 {
 
 .experience-details {
   grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
   margin: 0;
   color: var(--muted);
   font-size: 12px;
-  line-height: 1.6;
+  line-height: 1.4;
+}
+
+.experience-details span {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  padding: 4px 8px;
+  border: 1px solid #d7d7d7;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--ink);
+  white-space: normal;
+}
+
+.capability-tags {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  justify-self: stretch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.capability-tags span {
+  display: inline-flex;
+  max-width: 100%;
+  min-height: 28px;
+  align-items: center;
+  padding: 4px 8px;
+  border: 1px solid #d7d7d7;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--ink);
+  white-space: nowrap;
 }
 
 .education-block {
@@ -719,6 +788,7 @@ h1 {
     width: 100%;
     min-height: 52px;
     gap: 11px;
+    background: var(--section);
     padding: 10px 12px;
     border-left: 0;
     border: 1px solid var(--line);
@@ -745,8 +815,8 @@ h1 {
 
   .experience-role {
     grid-template-columns: minmax(0, 1fr);
-    gap: 7px;
-    padding: 16px 0;
+    gap: 8px;
+    padding: 16px 0 18px;
   }
 
   .experience-role > div {
@@ -777,11 +847,28 @@ h1 {
 
   .experience-details {
     grid-row: 3;
-    padding-left: 10px;
-    border-left: 2px solid var(--line);
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.55;
+    gap: 6px;
+    padding: 0;
+    border-left: 0;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .experience-details span,
+  .capability-tags span {
+    min-height: 28px;
+    padding: 5px 9px;
+  }
+
+  .capability-tags {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    row-gap: 7px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    justify-self: stretch;
+    gap: 6px;
   }
 
   .section-heading {
@@ -850,6 +937,86 @@ h1 {
 @media (max-width: 340px) {
   h1 {
     font-size: 60px;
+  }
+}
+
+@media (max-width: 760px) {
+  #experience,
+  #experience .section-content,
+  #experience .experience-list,
+  #experience .experience-group,
+  #experience .experience-company,
+  #experience .experience-roles,
+  #experience .experience-role,
+  #experience .experience-details {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  #experience .section-content,
+  #experience .experience-list,
+  #experience .experience-group,
+  #experience .experience-roles {
+    overflow-wrap: anywhere;
+  }
+
+  #experience .experience-role {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #experience .experience-role > div,
+  #experience .experience-date,
+  #experience .experience-details {
+    position: static;
+    left: auto;
+    right: auto;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  #experience .experience-role h4,
+  #experience .experience-details {
+    overflow-wrap: anywhere;
+  }
+
+  #experience .experience-details {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  #experience .experience-details span {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  #experience .experience-role {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  #experience .experience-role > div {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+  }
+
+  #experience .experience-role .experience-date {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+  }
+
+  #experience .experience-role .capability-tags,
+  #experience .experience-role .experience-details {
+    grid-column: 1 / -1 !important;
+    grid-row: 3 !important;
+  }
+
+  #experience .experience-role .capability-tags {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    justify-self: stretch !important;
   }
 }
 
